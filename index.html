@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>Five Nights at STONKIES</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-item"><span class="k">NIGHT</span><span class="v" id="hud-night">1</span></div>
+    <div class="hud-item"><span class="k">TIME</span><span class="v" id="hud-clock">12 AM</span></div>
+    <div class="hud-item grow">
+      <span class="k">POWER</span>
+      <div class="bar"><i id="bar-power" class="good" style="width:100%"></i></div>
+    </div>
+    <div class="hud-item grow">
+      <span class="k">TORCH</span>
+      <div class="bar"><i id="bar-torch" class="torchgood" style="width:100%"></i></div>
+    </div>
+  </header>
+
+  <div id="phone" class="hidden">
+    <div class="phone-head">
+      <span class="rec"></span>
+      <span id="phone-who">INCOMING CALL &mdash; UNKNOWN</span>
+      <button id="phone-x" aria-label="hang up">&times;</button>
+    </div>
+    <p id="phone-text"></p>
+  </div>
+
+  <div id="stage">
+    <canvas id="scene" width="960" height="540"></canvas>
+    <div id="hint"></div>
+  </div>
+
+  <div id="cam-strip" class="hidden">
+    <div class="cam-row">
+      <button class="cam-btn" data-cam="start"><b>1</b><span>STAGE</span></button>
+      <button class="cam-btn" data-cam="L1"><b>2</b><span>W HALL</span></button>
+      <button class="cam-btn" data-cam="L2"><b>3</b><span>W CORNER</span></button>
+      <button class="cam-btn" data-cam="R1"><b>4</b><span>E HALL</span></button>
+      <button class="cam-btn" data-cam="R2"><b>5</b><span>E CORNER</span></button>
+      <button id="cam-close" class="cam-btn close"><b>&times;</b><span>CLOSE</span></button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="btn-door-l" class="ctrl"><span class="l1">LEFT</span><span class="l2">DOOR</span></button>
+    <button id="btn-torch-l" class="ctrl torcher"><span class="l1">TORCH</span><span class="l2">&#9664;</span></button>
+    <button id="btn-cam" class="ctrl"><span class="l1">CAMERAS</span><span class="l2">&#9634;</span></button>
+    <button id="btn-torch-r" class="ctrl torcher"><span class="l1">TORCH</span><span class="l2">&#9654;</span></button>
+    <button id="btn-door-r" class="ctrl"><span class="l1">RIGHT</span><span class="l2">DOOR</span></button>
+  </div>
+</div>
+
+<div id="scare" class="hidden">
+  <canvas id="scare-canvas"></canvas>
+</div>
+
+<div id="overlay" class="hidden"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
